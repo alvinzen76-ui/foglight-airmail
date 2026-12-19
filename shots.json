@@ -1,0 +1,22 @@
+[
+  {
+    "name": "1-cover.jpg",
+    "query": "?shot=cover&seed=7",
+    "description": "Chase view hero frame banking toward Ring 2 over the Foglight Archipelago with Osprey Point Lighthouse, Alderbrook village, golden sun glitter path, and full aviation HUD"
+  },
+  {
+    "name": "2-cockpit.jpg",
+    "query": "?shot=cockpit&seed=7",
+    "description": "Cockpit view on stabilized final approach to Ternholm Runway with six illuminated dial instruments, runway edge and PAPI lights, and FINAL APPROACH callout"
+  },
+  {
+    "name": "3-ring.jpg",
+    "query": "?shot=ring&seed=7",
+    "description": "Threading Ring 3 over Alderbrook village and winding river with golden spark burst, +500 score floater, wingtip contrails, and Ring 4 beacon in the distance"
+  },
+  {
+    "name": "4-landing.jpg",
+    "query": "?shot=landing&seed=7",
+    "description": "Touchdown on Ternholm home runway at golden hour with gear down, dust puffs, hangar and control hut alongside, and Mission Complete grade and score breakdown"
+  }
+]

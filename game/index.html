@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foglight Airmail</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- Title Screen Overlay -->
+    <div id="title-overlay" class="overlay visible">
+      <div class="title-shell">
+        <header class="brand-header">
+          <div class="brand-eyebrow">Golden-Hour Archipelago Mail Service</div>
+          <h1 class="brand-title">FOGLIGHT AIRMAIL</h1>
+          <p class="brand-sub">Fly the Tern-7 mailplane across foggy coastal islands, thread the glowing mail-rings, and touch down on Ternholm before dark.</p>
+        </header>
+
+        <div class="title-grid">
+          <section class="panel">
+            <div class="panel-title">Select Mail Route</div>
+            <div id="route-list" class="route-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-title">Flight Controls &amp; Briefing</div>
+            <div class="controls-list">
+              <span class="key-badge">W / S · ↑ / ↓</span><span>Pitch Nose Down / Up</span>
+              <span class="key-badge">A / D · ← / →</span><span>Roll &amp; Coordinated Turn</span>
+              <span class="key-badge">Shift / Ctrl · +/-</span><span>Throttle Up / Down</span>
+              <span class="key-badge">Mouse Drag / Wheel</span><span>Steer Yoke / Throttle</span>
+              <span class="key-badge">C</span><span>Chase / Cockpit View</span>
+              <span class="key-badge">G / F</span><span>Landing Gear / Flaps (0–2)</span>
+              <span class="key-badge">P / R / M</span><span>Pause / Restart / Mute</span>
+            </div>
+            <p class="howto-note">
+              Start on Ternholm Runway: throttle up with <strong>Shift</strong>, rotate at 55 KT, thread every golden ring in order (watch for emerald fuel drops on longer routes), lower gear &amp; flaps, and land gently on the asphalt strip.
+            </p>
+          </section>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-launch" class="btn btn-primary" type="button">Launch Flight</button>
+          <button id="btn-invert" class="btn btn-small" type="button">Pitch: Standard</button>
+          <button id="btn-mute-title" class="btn btn-small" type="button">Sound: On</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-Flight Quick Toolbar -->
+    <div id="flight-toolbar" class="hidden">
+      <button id="tb-cam" class="tool-chip" type="button">Cam (C)</button>
+      <button id="tb-gear" class="tool-chip" type="button">Gear (G)</button>
+      <button id="tb-flaps" class="tool-chip" type="button">Flaps (F)</button>
+      <button id="tb-mute" class="tool-chip" type="button">Mute (M)</button>
+      <button id="tb-pause" class="tool-chip" type="button">Pause (P)</button>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title">Flight Paused</h2>
+        <p class="modal-sub">Take a breath above the archipelago. Check your heading, fuel, and flap setting before resuming.</p>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary" type="button">Resume</button>
+          <button id="btn-pause-cam" class="btn btn-small" type="button">Toggle Camera</button>
+          <button id="btn-pause-restart" class="btn btn-small" type="button">Restart Route</button>
+          <button id="btn-pause-menu" class="btn btn-small" type="button">Change Route</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Complete Results Overlay -->
+    <div id="results-overlay" class="overlay hidden">
+      <div class="results-card">
+        <div class="results-head">
+          <div>
+            <div class="results-kicker">Mail Delivery Complete</div>
+            <h2 class="results-title">TERNHOLM ARRIVAL</h2>
+            <div id="res-route" class="results-route">Morning Post · 01:42</div>
+          </div>
+          <div id="res-grade" class="grade-badge">S</div>
+        </div>
+
+        <div class="verdict-pill">
+          <span class="verdict-label">Landing Verdict</span>
+          <span id="res-verdict" class="verdict-value">SMOOTH TOUCHDOWN</span>
+        </div>
+
+        <div class="breakdown-grid">
+          <span class="bd-label">Mail Rings Threaded</span>
+          <span id="res-rings" class="bd-val">6 / 6 · +3,000</span>
+          <span class="bd-label">Bullseye Precision</span>
+          <span id="res-perfect" class="bd-val">3x · +450</span>
+          <span class="bd-label">Touchdown Bonus</span>
+          <span id="res-landing" class="bd-val">+1,000</span>
+          <span class="bd-label">Time Bonus</span>
+          <span id="res-time" class="bd-val">+420</span>
+          <span class="bd-label">Fuel Remaining</span>
+          <span id="res-fuel" class="bd-val">68% · +544</span>
+          <span class="bd-label">Airframe Integrity</span>
+          <span id="res-hull" class="bd-val">98% · +588</span>
+        </div>
+
+        <div class="total-row">
+          <span class="total-label">Mission Score</span>
+          <span id="res-total" class="total-score">6,002</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-play-again" class="btn btn-primary" type="button">Play Again</button>
+          <button id="btn-change-route" class="btn" type="button">Change Route</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Failed Overlay -->
+    <div id="fail-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2 class="modal-title" style="color: #ff9c82;">Mail Run Aborted</h2>
+        <p id="fail-reason" class="modal-sub">Airframe lost during approach.</p>
+        <div class="breakdown-grid" style="margin-bottom: 10px;">
+          <span class="bd-label">Rings Threaded</span>
+          <span id="fail-rings" class="bd-val">0 / 6</span>
+          <span class="bd-label">Score So Far</span>
+          <span id="fail-score" class="bd-val">0</span>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary" type="button">Retry Route</button>
+          <button id="btn-fail-menu" class="btn" type="button">Change Route</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/terrain.js"></script>
+  <script src="src/flight.js"></script>
+  <script src="src/render-world.js"></script>
+  <script src="src/aircraft.js"></script>
+  <script src="src/hud.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
