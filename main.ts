@@ -43,7 +43,7 @@ function copyDirDeterministic(srcDir: string, destDir: string): void {
   }
 }
 
-async function main(): Promise<void> {
+function main(): void {
   const repoRoot = path.dirname(fileURLToPath(import.meta.url));
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
@@ -56,17 +56,16 @@ async function main(): Promise<void> {
   copyDirDeterministic(srcGameDir, outGameDir);
   copyDirDeterministic(srcScreenshotsDir, outScreenshotsDir);
 
-  const dossier = await buildDossier({
-    gameDir: outGameDir,
-    screenshotsDir: outScreenshotsDir,
+  const dossier = buildDossier(outputDir, {
+    text_max_bytes: 163840,
+    screenshots: { max: 4, max_bytes: 262144 },
+    game_max_files: 993,
+    game_max_bytes: 50331648,
+    game_path_max_bytes: 1000,
   });
 
   const dossierPath = path.join(outputDir, "dossier.json");
-  if (typeof dossier === "string" || dossier instanceof Uint8Array) {
-    fs.writeFileSync(dossierPath, dossier);
-  } else {
-    fs.writeFileSync(dossierPath, JSON.stringify(dossier, null, 2) + "\n", "utf8");
-  }
+  fs.writeFileSync(dossierPath, dossier);
 }
 
-await main();
+main();
